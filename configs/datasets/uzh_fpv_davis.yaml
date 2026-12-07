@@ -1,0 +1,31 @@
+# UZH-FPV, DAVIS346 camera (RGB frames and events).
+#
+#   python scripts/evaluate.py --dataset uzh_fpv_davis
+#
+# Events are voxelized online from events.h5. Fisheye lens, 346x260.
+
+sequence_dir: "{name}_davis_with_gt"  # on-disk folder for a sequence
+
+rgb_ext: .png
+rgb_dir: images_undistorted
+timestamps: images_timestamps_us.txt
+intrinsics_file: calib_undist.txt
+
+# Clipped to the GT window.
+sequences:
+  indoor_45_12:      {start_index:   657, max_packets:  1058}
+  indoor_45_13:      {start_index:   604, max_packets:  1058}
+  indoor_45_14:      {start_index:   632, max_packets:  1155}
+  indoor_45_2:       {start_index:   656, max_packets:  1472}
+  indoor_45_4:       {start_index:   738, max_packets:  1345}
+  indoor_45_9:       {start_index:   696, max_packets:   656}
+  indoor_forward_10: {start_index:   922, max_packets:  1003}
+  indoor_forward_3:  {start_index:   662, max_packets:  1163}
+  indoor_forward_5:  {start_index:   897, max_packets:   627}
+  indoor_forward_6:  {start_index:   952, max_packets:  1004}
+  indoor_forward_7:  {start_index:  1229, max_packets:  2459}
+  indoor_forward_9:  {start_index:  1101, max_packets:  1052}
+  outdoor_45_1:      {start_index:  1035, max_packets:   799}
+  outdoor_forward_1: {start_index:  1459, max_packets:  2195}
+  outdoor_forward_3: {start_index:  1567, max_packets:  4433}
+  outdoor_forward_5: {start_index:  2371, max_packets:   907}

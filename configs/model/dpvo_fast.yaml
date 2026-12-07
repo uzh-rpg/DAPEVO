@@ -1,0 +1,24 @@
+# DPVO, fast: dpvo.yaml with the patch graph of DPVO's own fast config (dpvo_fast.yaml
+# in the DPVO repo).
+#
+#   python scripts/evaluate.py --dataset uzh_fpv_davis --model_config configs/model/dpvo_fast.yaml
+
+arch: dpvo
+
+# DPVO's release checkpoint, loaded strictly.
+checkpoint: checkpoints/dpvo.pth
+
+patches_per_frame: 48
+patch_selector: random         # the only option: there is no event scorer
+
+# 'subgraph' is identical to 'original' here, since every frame carries RGB.
+keyframe_culling: subgraph
+keyframe_index: 4
+
+# Feature-map px at 640 px width, scaled to the input width (8 on a 346 px DAVIS).
+# No keyframe_thresh_evt_only: every frame has RGB.
+keyframe_thresh: 15.0
+
+optimization_window: 7
+patch_lifetime: 11
+removal_window: 16

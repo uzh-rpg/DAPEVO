@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dapevo"
+version = "0.1.0"
+description = "DAPEVO - adaptive RGB + event visual odometry in one patch graph."
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+
+# setup.py compiles the CUDA extensions against the installed torch, so install torch
+# first (see the README) and turn build isolation off:
+#     pip install -e . --no-build-isolation
+# torch is not listed here: the right wheel depends on your CUDA toolkit.
+dependencies = [
+    "numpy>=1.24,<2",
+    "opencv-python",
+    "h5py",
+    "hdf5plugin",
+    "evo>=1.31,<1.39",          # evo changes its API between minor releases
+    "matplotlib",
+    "scipy",
+    "pandas",
+    "tqdm",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+train = ["tensorboard", "wandb"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["dapevo*"]
+
+# Lint and format with `ruff check .` and `ruff format .`.
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501"]               # the formatter wraps what it can
+
+[tool.ruff.lint.isort]
+known-first-party = ["dapevo"]
+
+[tool.ruff.lint.per-file-ignores]
+"dapevo/ops/lietorch/*" = ["E741"]   # vendored from lietorch

@@ -1,0 +1,16 @@
+# Python, the Eigen headers and ninja (builds the CUDA extensions in parallel).
+# PyTorch and DAPEVO are installed with pip afterwards:
+# the right PyTorch wheel depends on your CUDA toolkit (see the README, Setup).
+#
+#   conda env create -f environment.yml && conda activate dapevo
+
+name: dapevo
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - pip
+  - eigen=3.4.0
+  - ninja

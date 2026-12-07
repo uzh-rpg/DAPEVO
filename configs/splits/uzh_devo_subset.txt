@@ -1,0 +1,10 @@
+# UZH-FPV DAVIS: the 9 indoor sequences used by DEVO and PL-EVIO.
+uzh_fpv_davis:indoor_forward_3
+uzh_fpv_davis:indoor_forward_5
+uzh_fpv_davis:indoor_forward_6
+uzh_fpv_davis:indoor_forward_7
+uzh_fpv_davis:indoor_forward_9
+uzh_fpv_davis:indoor_forward_10
+uzh_fpv_davis:indoor_45_2
+uzh_fpv_davis:indoor_45_4
+uzh_fpv_davis:indoor_45_9

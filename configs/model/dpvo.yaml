@@ -1,0 +1,25 @@
+# DPVO: the RGB-only baseline, run through the same tracker as dapevo.yaml.
+# Unlike dapevo.yaml with `drop_modality: evt`, it has no event branch at all.
+#
+#   python scripts/evaluate.py --dataset uzh_fpv_davis --model_config configs/model/dpvo.yaml
+
+arch: dpvo
+
+# DPVO's release checkpoint, loaded strictly.
+checkpoint: checkpoints/dpvo.pth
+
+patches_per_frame: 96
+patch_selector: random         # the only option: there is no event scorer
+
+# 'subgraph' is identical to 'original' here, since every frame carries RGB.
+keyframe_culling: subgraph
+keyframe_index: 4
+
+# Feature-map px at 640 px width, scaled to the input width (8 on a 346 px DAVIS).
+# No keyframe_thresh_evt_only: every frame has RGB.
+keyframe_thresh: 15.0
+
+# DPVO's default values (dpvo_fast.yaml: 7, 11, 16).
+optimization_window: 10
+patch_lifetime: 13
+removal_window: 22

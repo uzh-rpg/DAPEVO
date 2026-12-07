@@ -1,0 +1,4 @@
+# MVSEC: the three outdoor sequences.
+mvsec:outdoor_day1
+mvsec:outdoor_day2
+mvsec:outdoor_night1

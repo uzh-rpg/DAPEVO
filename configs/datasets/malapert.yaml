@@ -1,0 +1,17 @@
+# Malapert: two lunar-descent scenes from MoonLanding/Malapert_crater.
+#
+#   python scripts/evaluate.py --sequence malapert:Cam1
+#
+# Events are voxelized online from events.h5; events and timestamps.txt are in ns.
+# Intrinsics come from each scene's K.yaml. GT is 5 Hz, index-aligned to the frames.
+
+sequence_dir: "{name}"
+
+rgb_ext: .png
+rgb_dir: image_left
+timestamps: timestamps.txt
+
+# Whole scenes, not clipped.
+sequences:
+  Cam1: {start_index: 0, max_packets: 0}
+  Cam2: {start_index: 0, max_packets: 0}

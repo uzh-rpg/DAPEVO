@@ -1,0 +1,26 @@
+# DAPEVO, fast: dapevo.yaml with the patch graph of DPVO's fast config (dpvo_fast.yaml in
+# the DPVO repo), for slower GPUs such as a Jetson Orin. Fewer patches and a shorter BA
+# window shrink the edge count, which sets the cost of correlation and the update operator.
+#
+#   python scripts/evaluate.py --dataset uzh_fpv_davis --model_config configs/model/dapevo_fast.yaml
+
+checkpoint: checkpoints/dapevo.pth
+
+patches_per_frame: 48
+# Patch centroids: event_scorer uses DEVO's event scorer; random is uniform, as in training.
+patch_selector: event_scorer
+event_patch_selector: scorer   # keeps the scorer head available for event_scorer
+# drop_modality: evt           # 'evt' = RGB-only, 'rgb' = event-only, same model
+
+keyframe_culling: subgraph     # each candidate is judged in its own modality's subgraph
+keyframe_index: 4              # at rgb_stride >= 4, frames with RGB are no longer culled
+
+# Feature-map px (image px / 4) at 640 px width, scaled to the input width
+# (8 and 13 on a 346 px DAVIS).
+keyframe_thresh: 15.0
+keyframe_thresh_evt_only: 25.0 # RGB-less candidates only; must be >= keyframe_thresh
+
+# DPVO's fast values (dapevo.yaml: 10, 13, 22).
+optimization_window: 7
+patch_lifetime: 11
+removal_window: 16

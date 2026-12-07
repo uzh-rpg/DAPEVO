@@ -1,0 +1,47 @@
+# --- generated ---------------------------------------------------------------
+checkpoints/
+outputs*/
+runs/
+wandb/
+trajectory*.txt
+
+# --- per-machine dataset roots -----------------------------------------------
+# configs/datasets/roots.example.yaml is the committed template.
+configs/datasets/roots.yaml
+
+# --- build artifacts ---------------------------------------------------------
+build/
+dist/
+*.egg
+*.eggs/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyd
+*.so
+*.o
+# Eigen, when unpacked by hand instead of taken from conda or apt (see setup.py).
+_extern/
+
+# --- data --------------------------------------------------------------------
+*.pth
+*.h5
+*.npy
+*.npz
+*.zip
+*.pickle
+
+# --- caches / envs -----------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.env
+.venv/
+venv/
+
+# --- editors -----------------------------------------------------------------
+.vscode/
+.idea/
+.claude/
+*.code-workspace

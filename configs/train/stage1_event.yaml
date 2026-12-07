@@ -1,0 +1,68 @@
+# Stage 1: train the event branch from scratch against a frozen DPVO update operator.
+# Event-only (no RGB patches). Its checkpoint initializes stage 2 (stage2_fusion.yaml).
+#
+#   python scripts/train.py --config configs/train/stage1_event.yaml
+
+recipe: event
+name: stage1_event
+out_dir: checkpoints/stage1_event
+
+# --- Data ---------------------------------------------------------------
+# data_root / prevox_root default to `tartan` / `tartan_prevox` in configs/datasets/roots.yaml.
+# Set them here, or via DAPEVO_DATA_ROOT / DAPEVO_PREVOX_ROOT, to use another tree.
+train_split: configs/splits/tartan/tartan_train.txt
+val_split: configs/splits/tartan/tartan_val.txt
+val_iters: 100
+n_frames: 15
+fmin: 16.0
+fmax: 72.0
+crop_size: [480, 640]
+augment: true
+flow_graph_coarsen: 16
+num_workers: 12
+prefetch_factor: 4
+persistent_workers: true
+val_num_workers: 2
+
+# --- Network ------------------------------------------------------------
+P: 3
+event_voxel_bins: 5               # must match the prevoxelized voxels (--nbins)
+event_patch_selector: scorer
+event_fnet_dim: 32
+rand_voxel_aug: true              # starts at rand_voxel_aug_start_step
+
+# --- Init ---------------------------------------------------------------
+# The event patchifier starts random; DPVO's update operator is loaded and frozen.
+init: warm_start
+dpvo_ckpt: checkpoints/dpvo.pth
+
+# --- Training -----------------------------------------------------------
+M_evt: 80                         # event patches per frame
+steps: 100000
+unroll_steps: 18
+structure_only_iters: 1000        # DPVO-style fixed-pose warm-up
+rand_voxel_aug_start_step: 2000
+pct_start: 0.01                   # OneCycleLR warm-up fraction
+
+# DPVO/DEVO's from-scratch learning rate.
+lr_evt_patch: 8.0e-5
+lr_evt_scorer: 8.0e-5
+
+flow_weight: 0.1
+pose_weight: 10.0
+scores_weight: 0.05
+clip: 10.0
+save_every: 2000
+seed: 0
+
+# --- Validation ---------------------------------------------------------
+val_at_step_zero: true            # one validation pass before training
+
+# --- Weights & Biases ---------------------------------------------------
+wandb: false
+wandb_project: dapevo
+wandb_mode: online
+wandb_log_every: 5
+wandb_save_artifact: false
+wandb_watch: false
+wandb_watch_freq: 1000

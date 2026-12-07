@@ -1,0 +1,5 @@
+# MVSEC: the four indoor_flying sequences.
+mvsec:indoor_flying1
+mvsec:indoor_flying2
+mvsec:indoor_flying3
+mvsec:indoor_flying4

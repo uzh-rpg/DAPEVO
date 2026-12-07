@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "DAPEVO: Deep Adaptive Patch Frame-Event Visual Odometry"
+authors:
+  - family-names: "Gandolfi"
+    given-names: "Luca"
+  - family-names: "Nascivera"
+    given-names: "Simone"
+  - family-names: "Pellerito"
+    given-names: "Roberto"
+  - family-names: "Zou"
+    given-names: "Rong"
+  - family-names: "Plizzari"
+    given-names: "Chiara"
+  - family-names: "Scaramuzza"
+    given-names: "Davide"
+license: MIT
+repository-code: "https://github.com/uzh-rpg/DAPEVO"
+preferred-citation:
+  type: article
+  title: "DAPEVO: Deep Adaptive Patch Frame-Event Visual Odometry"
+  authors:
+    - family-names: "Gandolfi"
+      given-names: "Luca"
+    - family-names: "Nascivera"
+      given-names: "Simone"
+    - family-names: "Pellerito"
+      given-names: "Roberto"
+    - family-names: "Zou"
+      given-names: "Rong"
+    - family-names: "Plizzari"
+      given-names: "Chiara"
+    - family-names: "Scaramuzza"
+      given-names: "Davide"
+  year: 2026
+  journal: "arXiv preprint arXiv:2609.30947"
+  url: "https://arxiv.org/abs/2609.30947"
+  identifiers:
+    - type: other
+      value: "arXiv:2609.30947"
+      description: "arXiv preprint"

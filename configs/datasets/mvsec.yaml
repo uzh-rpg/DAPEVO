@@ -1,0 +1,25 @@
+# MVSEC: the left DAVIS346 of the Multi Vehicle Stereo Event Camera dataset.
+#
+#   python scripts/preprocess.py --dataset mvsec --workers 4
+#   python scripts/evaluate.py --dataset mvsec --split configs/splits/mvsec_indoor.txt
+#
+# The root is the published hdf5/ folder. Preprocessing writes each sequence's frames and
+# sidecars to <root>/<name>/; events are read in place from the published HDF5 named in
+# that folder's events_source.txt and voxelized online.
+
+sequence_dir: "{name}"
+
+rgb_ext: .png
+rgb_dir: images_undistorted
+timestamps: tss_imgs_us.txt
+intrinsics_file: calib_undist.txt
+
+# Clipped to the GT window. GT dropouts inside it are kept; sync_max_diff drops those poses.
+sequences:
+  indoor_flying1: {start_index: 2, max_packets: 2204}
+  indoor_flying2: {start_index: 3, max_packets: 2662}
+  indoor_flying3: {start_index: 2, max_packets: 2950}
+  indoor_flying4: {start_index: 2, max_packets: 621}
+  outdoor_day1:   {start_index: 234, max_packets: 11548}
+  outdoor_day2:   {start_index: 1901, max_packets: 26647}
+  outdoor_night1: {start_index: 55, max_packets: 2629}

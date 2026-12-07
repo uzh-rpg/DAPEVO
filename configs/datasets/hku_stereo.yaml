@@ -1,0 +1,26 @@
+# HKU-stereo: the `hku_*` bags of HKU's stereo EVIO dataset, left DAVIS346 only.
+#
+#   python scripts/preprocess.py --dataset hku_stereo --workers 4
+#   python scripts/evaluate.py --dataset hku_stereo
+#
+# Events are voxelized online from events_undistorted.h5. Frame intervals vary, so
+# --fill_missing_rgb rejects these sequences.
+
+sequence_dir: "{name}"
+
+rgb_ext: .png
+rgb_dir: images_undistorted
+timestamps: tss_imgs_us.txt
+intrinsics_file: calib_undist.txt
+
+# Full sequences.
+sequences:
+  hku_agg_flip:        {start_index: 0, max_packets: 0}   # 1726 frames
+  hku_agg_rotation:    {start_index: 0, max_packets: 0}   # 1869
+  hku_agg_translation: {start_index: 0, max_packets: 0}   # 2013
+  hku_agg_walk:        {start_index: 0, max_packets: 0}   # 2592
+  hku_dark_normal:     {start_index: 0, max_packets: 0}   # 2955
+  hku_hdr_agg:         {start_index: 0, max_packets: 0}   # 3771
+  hku_hdr_circle:      {start_index: 0, max_packets: 0}   # 2275
+  hku_hdr_slow:        {start_index: 0, max_packets: 0}   # 4541
+  hku_hdr_tran_rota:   {start_index: 0, max_packets: 0}   # 3432

@@ -1,0 +1,34 @@
+# TartanEvent-competition: the AICrowd TartanAir SLAM mono subset, with vid2e events.
+#
+#   python scripts/evaluate.py --sequence tartan_competition:ME000
+#
+# Events come from prevoxelized voxels when present, else are voxelized online from
+# events.h5. Events and timestamps.txt are in ns.
+
+sequence_dir: "mono/{name}"            # on-disk folder for a sequence
+
+rgb_ext: .png
+rgb_dir: image_left
+timestamps: timestamps.txt
+
+# One fixed pinhole camera for every scene (640x480, no distortion).
+intrinsics: [320.0, 320.0, 320.0, 240.0]
+
+# Whole sequences: the competition set ships already clipped.
+sequences:
+  ME000: {start_index: 0, max_packets: 0}
+  ME001: {start_index: 0, max_packets: 0}
+  ME002: {start_index: 0, max_packets: 0}
+  ME003: {start_index: 0, max_packets: 0}
+  ME004: {start_index: 0, max_packets: 0}
+  ME005: {start_index: 0, max_packets: 0}
+  ME006: {start_index: 0, max_packets: 0}
+  ME007: {start_index: 0, max_packets: 0}
+  MH000: {start_index: 0, max_packets: 0}
+  MH001: {start_index: 0, max_packets: 0}
+  MH002: {start_index: 0, max_packets: 0}
+  MH003: {start_index: 0, max_packets: 0}
+  MH004: {start_index: 0, max_packets: 0}
+  MH005: {start_index: 0, max_packets: 0}
+  MH006: {start_index: 0, max_packets: 0}
+  MH007: {start_index: 0, max_packets: 0}

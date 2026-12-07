@@ -1,0 +1,27 @@
+# HKU-mono: the `vicon_*` bags of HKU's monocular EVIO dataset, DAVIS346 camera.
+#
+#   python scripts/preprocess.py --dataset hku_mono --workers 4
+#   python scripts/evaluate.py --dataset hku_mono --align_window_s 5
+#
+# Events are voxelized online from events_undistorted.h5.
+
+sequence_dir: "{name}"
+
+rgb_ext: .png
+rgb_dir: images_undistorted
+timestamps: tss_imgs_us.txt
+intrinsics_file: calib_undist.txt
+
+# Full sequences. Preprocessing drops the 7 unsynchronized first frames of vicon_aggressive_hdr.
+sequences:
+  vicon_aggressive_hdr: {start_index: 0, max_packets: 0}
+  vicon_dark1:          {start_index: 0, max_packets: 0}
+  vicon_dark2:          {start_index: 0, max_packets: 0}
+  vicon_darktolight1:   {start_index: 0, max_packets: 0}
+  vicon_darktolight2:   {start_index: 0, max_packets: 0}
+  vicon_hdr1:           {start_index: 0, max_packets: 0}
+  vicon_hdr2:           {start_index: 0, max_packets: 0}
+  vicon_hdr3:           {start_index: 0, max_packets: 0}
+  vicon_hdr4:           {start_index: 0, max_packets: 0}
+  vicon_lighttodark1:   {start_index: 0, max_packets: 0}
+  vicon_lighttodark2:   {start_index: 0, max_packets: 0}

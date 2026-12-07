@@ -1,0 +1,18 @@
+# Where each dataset lives on this machine. Copy it, then edit the paths:
+#
+#   cp configs/datasets/roots.example.yaml configs/datasets/roots.yaml
+#
+# roots.yaml is gitignored. Keep only the datasets you use. DAPEVO_<FAMILY>_ROOT overrides
+# one entry for a single run, e.g. DAPEVO_UZH_FPV_DAVIS_ROOT=/mnt/fast/UZH-FPV.
+
+uzh_fpv_davis:      /path/to/UZH-FPV        # DAVIS camera, RGB + events
+hku_mono:           /path/to/hku/extracted  # the vicon_* bags, extracted from rosbag
+hku_stereo:         /path/to/hku_stereo/extracted  # the hku_* bags, extracted from rosbag
+mvsec:              /path/to/MVSEC/hdf5     # holds indoor_flying/, outdoor_day/, outdoor_night/
+malapert:           /path/to/MoonLanding/Malapert_crater
+tartan_competition: /path/to/TartanEvent_competition   # holds mono/<ME|MH>0NN/
+
+# TartanEvent, for training and validation: `tartan` is the published tree,
+# `tartan_prevox` the prevoxelized voxels.
+tartan:             /path/to/TartanEvent
+tartan_prevox:      /path/to/tartanair_prevox_middle
